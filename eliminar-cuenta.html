@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar tu cuenta · DeUna</title>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="barra"><a class="marca" href="index.html"><img src="logo.png" alt="">DeUna</a>
+<nav><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></nav></div></header>
+
+<main class="doc">
+<h1>Eliminar tu cuenta de DeUna</h1>
+<p>Puedes eliminar tu cuenta de la app <b>DeUna</b> o de <b>DeUna Repartidor</b> cuando quieras.</p>
+
+<h2>Opción 1: desde la app (al instante)</h2>
+<ol>
+<li>Abre la app e ingresa a tu cuenta.</li>
+<li>Ve a <b>Perfil</b>.</li>
+<li>Toca <b>Eliminar mi cuenta</b>, escribe <b>ELIMINAR</b> y confirma.</li>
+</ol>
+
+<h2>Opción 2: si ya no tienes la app</h2>
+<p>Déjanos el correo con el que te registraste. Revisaremos que la cuenta sea tuya y la eliminaremos en un plazo máximo de <b>7 días</b>.</p>
+<form id="form" class="nota">
+<label for="email">Correo de tu cuenta</label>
+<input id="email" type="email" required maxlength="160" autocomplete="email">
+<label for="phone">Celular (opcional, para confirmar que eres tú)</label>
+<input id="phone" type="tel" maxlength="20" autocomplete="tel">
+<label for="reason">¿Por qué te vas? (opcional)</label>
+<textarea id="reason" maxlength="500"></textarea>
+<p><button class="boton" id="enviar" type="submit">Pedir que borren mi cuenta</button></p>
+<p id="estado" role="status"></p>
+</form>
+
+<h2>Qué se borra</h2>
+<ul>
+<li>Tu nombre, correo, celular y foto de perfil.</li>
+<li>Tus direcciones guardadas y restaurantes favoritos.</li>
+<li>Tus chats y notificaciones.</li>
+<li>Si eres repartidor: tu placa, tu documento y tu ubicación.</li>
+</ul>
+
+<h2>Qué se conserva</h2>
+<p>Los pedidos y envíos que ya se hicieron quedan guardados <b>sin tus datos personales</b> (solo montos, fechas y locales), porque los necesitamos para la contabilidad del negocio.</p>
+<p>No se puede eliminar una cuenta con un pedido o envío en curso, ni la de un repartidor con comisiones sin pagar. Los dueños de restaurante deben escribirnos por <b>Ayuda</b> para dar de baja su local.</p>
+</main>
+
+<footer><div class="barra"><span>© 2026 DeUna · Yacuiba, Bolivia</span><span><a href="privacidad.html">Política de privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></span></div></footer>
+
+<script>
+const URL_API = "https://qrbsbddwzzpjbrkaible.supabase.co/rest/v1/rpc/request_account_deletion";
+const CLAVE = "sb_publishable_AIQ7dzKZ2lL11Oi9QOYa8w_Wk2PTpaf";
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const boton = document.getElementById("enviar");
+  const estado = document.getElementById("estado");
+  boton.disabled = true;
+  estado.className = "";
+  estado.textContent = "Enviando…";
+  try {
+    const r = await fetch(URL_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CLAVE },
+      body: JSON.stringify({
+        p_email: document.getElementById("email").value,
+        p_phone: document.getElementById("phone").value || null,
+        p_reason: document.getElementById("reason").value || null,
+      }),
+    });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(j.message === "INVALID_EMAIL" ? "Escribe un correo válido." : "No se pudo enviar. Intenta más tarde.");
+    }
+    estado.className = "ok";
+    estado.textContent = "Listo. Recibimos tu pedido y borraremos tu cuenta en un máximo de 7 días.";
+    e.target.reset();
+  } catch (err) {
+    estado.className = "error";
+    estado.textContent = err.message;
+  } finally {
+    boton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

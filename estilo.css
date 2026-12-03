@@ -1,0 +1,33 @@
+:root{--naranja:#FF6B00;--verde:#16A34A;--tinta:#1f2937;--suave:#6b7280;--fondo:#fff7f0;--borde:#f1e4d8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:#fff;line-height:1.6}
+a{color:var(--naranja)}
+header{background:var(--naranja);color:#fff}
+.barra{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:22px}
+.marca img{width:40px;height:40px;border-radius:10px;background:#fff}
+nav a{color:#fff;text-decoration:none;font-weight:600;margin-left:16px;font-size:15px}
+main{max-width:960px;margin:0 auto;padding:32px 16px 48px}
+.doc{max-width:720px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
+h2{margin-top:32px}
+.hero{background:var(--fondo);border-bottom:1px solid var(--borde)}
+.hero .contenido{max-width:960px;margin:0 auto;padding:48px 16px;display:grid;gap:24px;grid-template-columns:1.3fr 1fr;align-items:center}
+.hero p{font-size:18px;color:var(--suave)}
+.hero img{width:100%;max-width:260px;justify-self:center;border-radius:32px}
+.boton{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:14px;border:0;font-size:16px;cursor:pointer}
+.boton.secundario{background:#fff;color:var(--naranja);border:2px solid var(--naranja)}
+.boton:disabled{opacity:.6;cursor:default}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.tarjeta{border:1px solid var(--borde);border-radius:16px;padding:20px;background:#fff}
+.tarjeta h3{margin:0 0 6px;color:var(--naranja)}
+.nota{background:var(--fondo);border:1px solid var(--borde);border-radius:14px;padding:16px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:12px;font:inherit}
+textarea{min-height:90px}
+.ok{color:var(--verde);font-weight:700}
+.error{color:#dc2626;font-weight:700}
+footer{border-top:1px solid #eee;color:var(--suave);font-size:14px}
+footer .barra{flex-wrap:wrap}
+footer a{color:var(--suave);margin-right:14px}
+@media (max-width:700px){.hero .contenido{grid-template-columns:1fr}.hero img{max-width:180px}nav a{margin-left:10px;font-size:14px}}
